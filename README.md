@@ -176,6 +176,7 @@ latent-diffusion/
 │   ├── download_models.sh
 │   └── download_first_stages.sh
 ├── docs/                        # documentation written for this repo
+├── Paper/                       # paper PDF, abstract, and the full explainer (README.md)
 └── assets/, data/, models/      # example images, test data, model configs
 ```
 
@@ -185,6 +186,7 @@ latent-diffusion/
 
 | Document | What it covers |
 |----------|----------------|
+| [Paper/README.md](Paper/README.md) | **Full paper-style explainer**: project overview, theory, code flow, how to run, and modern context (2022 → 2026) |
 | [docs/THEORY.md](docs/THEORY.md) | The math: DDPM, score matching, the latent objective, VAE/VQ, attention, guidance, DDIM/PLMS |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the components fit together: autoencoder, U-Net, conditioning, samplers, tensor shapes |
 | [docs/HOW_TO_RUN.md](docs/HOW_TO_RUN.md) | Full setup, inference and training commands, Windows/WSL notes, troubleshooting |
