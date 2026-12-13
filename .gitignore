@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Model checkpoints and weights (download these, do not commit)
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+models/**/model.ckpt
+models/**/last.ckpt
+models/**/*.ckpt
+
+# Generated outputs, logs and caches
+outputs/
+logs/
+debug_runs/
+child_runs/
+wandb/
+
+# Large data downloads / retrieval databases
+data/**/*.zip
+data/rdm/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
