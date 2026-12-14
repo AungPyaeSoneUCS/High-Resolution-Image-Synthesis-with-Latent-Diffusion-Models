@@ -1,28 +1,43 @@
 <div align="center">
 
-# High-Resolution Image Synthesis with Latent Diffusion Models
+# ?? Latent Diffusion Models ? Paper Guide
 
-**A complete guide to the code, the theory, and how to run it**
+### High-Resolution Image Synthesis with Latent Diffusion
 
-[![arXiv](https://img.shields.io/badge/arXiv-2112.10752-b31b1b.svg)](https://arxiv.org/abs/2112.10752)
-[![CVPR](https://img.shields.io/badge/CVPR-2022-blue.svg)](https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html)
-[![Python](https://img.shields.io/badge/python-3.8-3776AB.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-1.7-EE4C2C.svg)](https://pytorch.org/)
-[![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey.svg)](../LICENSE)
+*A complete, modern-style guide to the code, the theory, and how to run it.*
 
-*Official codebase explained — from DDPM math to Stable Diffusion's descendants.*
+[![arXiv](https://img.shields.io/badge/arXiv-2112.10752-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2112.10752)
+[![CVPR 2022](https://img.shields.io/badge/CVPR-2022-1f6feb?style=for-the-badge)](https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html)
+[![Python](https://img.shields.io/badge/Python-3.8-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-1.7-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE)
+
+<br/>
+
+<img src="../assets/results.gif" alt="Latent Diffusion demo animation" width="760" />
+
+<br/>
+<sub>Demo animation ? text-to-image synthesis with Latent Diffusion (BERT + KL-autoencoder).</sub>
 
 </div>
 
 ---
 
-> **Paper:** *High-Resolution Image Synthesis with Latent Diffusion Models*
-> Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Björn Ommer — **CVPR 2022**
-> arXiv: [2112.10752](https://arxiv.org/abs/2112.10752)
+> **Paper:** *High-Resolution Image Synthesis with Latent Diffusion Models*  
+> Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Bj?rn Ommer ? **CVPR 2022**  
+> arXiv: [2112.10752](https://arxiv.org/abs/2112.10752) ? Code: [CompVis/latent-diffusion](https://github.com/CompVis/latent-diffusion)
 >
-> **Code:** [CompVis/latent-diffusion](https://github.com/CompVis/latent-diffusion)
->
-> **This document** explains the project, the theory, the code flow, how to run it, and how it fits into the modern (2026) generative-AI landscape.
+> This document explains the project, the theory, the code flow, how to run it, and how it fits into the modern (2026) generative-AI landscape.
+
+---
+
+## Demo
+
+<div align="center">
+  <img src="../assets/txt2img-preview.png" alt="Text-to-image demo samples" width="820" />
+  <br/>
+  <sub>Text-to-image samples generated with the Latent Diffusion text model.</sub>
+</div>
 
 ---
 
@@ -32,7 +47,7 @@
    - [The one-sentence idea](#the-one-sentence-idea)
    - [Perceptual vs semantic compression](#perceptual-vs-semantic-compression-the-key-insight)
    - [What it can do](#what-it-can-do)
-2. [The theory used — and where it lives](#2-the-theory-used--and-where-it-lives)
+2. [The theory used ? and where it lives](#2-the-theory-used--and-where-it-lives)
    - [2.1 Diffusion probabilistic models (DDPM)](#21-diffusion-probabilistic-models-ddpm)
    - [2.2 Latent diffusion (the LDM objective)](#22-latent-diffusion-the-ldm-objective)
    - [2.3 The autoencoder (stage 1)](#23-the-autoencoder-stage-1)
@@ -43,7 +58,7 @@
    - [2.8 Evaluation metrics](#28-evaluation-metrics)
 3. [How the code flows](#3-how-the-code-flows)
 4. [How to run it](#4-how-to-run-it)
-5. [How to understand it — a study order](#5-how-to-understand-it--a-study-order)
+5. [How to understand it ? a study order](#5-how-to-understand-it--a-study-order)
 6. [Modern context: from LDM (2022) to 2026](#6-modern-context-from-ldm-2022-to-2026)
 7. [Engineering: this repo vs modern stacks](#7-engineering-this-repo-vs-modern-stacks)
 8. [Glossary](#8-glossary)
@@ -55,9 +70,9 @@
 
 | Question | Answer |
 |---|---|
-| **What is it?** | The official latent-diffusion codebase — the direct ancestor of Stable Diffusion |
+| **What is it?** | The official latent-diffusion codebase ? the direct ancestor of Stable Diffusion |
 | **Core trick** | Run diffusion in a compressed latent space, not pixel space |
-| **Compression** | `H×W×3 → (H/8)×(W/8)×4` (≈ 48–64× fewer values) |
+| **Compression** | `H?W?3 ? (H/8)?(W/8)?4` (? 48?64? fewer values) |
 | **Backbone** | U-Net (ADM-style) with self- and cross-attention |
 | **Conditioning** | Cross-attention on text / class / layout embeddings |
 | **Tasks** | Unconditional, class-conditional, text-to-image, inpainting, super-resolution, semantic/layout synthesis |
@@ -65,20 +80,20 @@
 
 ```mermaid
 flowchart LR
-    X["Image x<br/>H×W×3"] --> E["Encoder E"]
-    E --> Z["Latent z<br/>H/8 × W/8 × 4"]
+    X["Image x<br/>H?W?3"] --> E["Encoder E"]
+    E --> Z["Latent z<br/>H/8 ? W/8 ? 4"]
     Z --> D["Decoder D"]
-    D --> XHAT["Reconstruction x̂"]
+    D --> XHAT["Reconstruction x?"]
 
-    Z --> N["Add noise ε at step t"]
+    Z --> N["Add noise ? at step t"]
     N --> ZT["Noisy latent z_t"]
 
-    Y["Condition y<br/>text / class / layout"] --> TAU["Condition encoder τ(y)"]
+    Y["Condition y<br/>text / class / layout"] --> TAU["Condition encoder ?(y)"]
     TAU --> C["c"]
 
-    ZT --> U["U-Net εθ(z_t, t, c)"]
+    ZT --> U["U-Net ??(z_t, t, c)"]
     C --> U
-    U --> LOSS["Loss = ‖ε − ε̂‖²"]
+    U --> LOSS["Loss = ?? ? ????"]
 
     style Z fill:#e8f0ff,stroke:#3b6fd4
     style U fill:#fff1e6,stroke:#e07a1f
