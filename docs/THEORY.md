@@ -1,7 +1,40 @@
-# Theory: How Latent Diffusion Models Work
+<div align="center">
 
-This document explains the mathematics behind the code. It is written to be read alongside
-[`docs/ARCHITECTURE.md`](ARCHITECTURE.md) and the source in `ldm/`.
+# ?? Theory ? How Latent Diffusion Models Work
+
+*The math behind the code, explained step by step.*
+
+[![Back to README](https://img.shields.io/badge/?_Back-README-1f6feb?style=flat-square)](../README.md)
+[![Architecture](https://img.shields.io/badge/Docs-Architecture-6e7681?style=flat-square)](ARCHITECTURE.md)
+[![Code Map](https://img.shields.io/badge/Docs-Code_Map-6e7681?style=flat-square)](CODE_MAP.md)
+[![How to Run](https://img.shields.io/badge/Docs-How_to_Run-6e7681?style=flat-square)](HOW_TO_RUN.md)
+
+</div>
+
+---
+
+## Project context
+
+This document explains the mathematics behind the code. Read it alongside [`ARCHITECTURE.md`](ARCHITECTURE.md) and the source in `ldm/`.
+
+### File structure (relevant to theory)
+
+```text
+ldm/
+??? models/diffusion/ddpm.py          # DDPM + LatentDiffusion (forward/reverse process, loss)
+??? models/autoencoder.py             # AutoencoderKL / VQModel (latent compression)
+??? modules/attention.py              # Self/cross-attention, SpatialTransformer
+??? modules/distributions/            # Diagonal Gaussian posterior (KL)
+??? modules/losses/contperceptual.py  # Perceptual + adversarial + KL/VQ losses
+```
+
+### How it works (step by step)
+
+1. **Compress** an image `x` into a latent `z = E(x)` using a pretrained autoencoder.
+2. **Forward diffuse**: add Gaussian noise to `z` over `t` steps (`q_sample`).
+3. **Learn to denoise**: train a U-Net to predict the noise `?` from `(z_t, t, condition)`.
+4. **Condition**: inject text/class/layout via cross-attention (`?(y)` ? K,V).
+5. **Sample**: start from noise `z_T ~ N(0,I)`, iteratively denoise (DDIM/PLMS), then decode `x? = D(z_0 / scale)`.
 
 ---
 

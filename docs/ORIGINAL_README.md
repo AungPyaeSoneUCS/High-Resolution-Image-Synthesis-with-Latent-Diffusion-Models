@@ -1,3 +1,18 @@
+<div align="center">
+
+# ?? Original Upstream README (Preserved)
+
+*This is the original README from [CompVis/latent-diffusion](https://github.com/CompVis/latent-diffusion), kept for reference.*
+
+[![Upstream](https://img.shields.io/badge/Upstream-CompVis%2Flatent--diffusion-black?style=for-the-badge&logo=github)](https://github.com/CompVis/latent-diffusion)
+[![Paper](https://img.shields.io/badge/arXiv-2112.10752-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2112.10752)
+
+</div>
+
+> **Note:** For the modernized project overview, demo gallery, file structure, and step-by-step run guide, see the root [`README.md`](../README.md) and the docs in this folder.
+
+---
+
 # Latent Diffusion Models
 [arXiv](https://arxiv.org/abs/2112.10752) | [BibTeX](#bibtex)
 

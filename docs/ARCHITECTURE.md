@@ -1,7 +1,48 @@
-# Architecture: How the Code Fits Together
+<div align="center">
 
-This document explains the components, how data flows through them, and where each piece lives.
-For the mathematics, see [THEORY.md](THEORY.md). For commands, see [HOW_TO_RUN.md](HOW_TO_RUN.md).
+# ??? Architecture ? How the Code Fits Together
+
+*Components, data flow, and where each piece lives.*
+
+[![Back to README](https://img.shields.io/badge/?_Back-README-1f6feb?style=flat-square)](../README.md)
+[![Theory](https://img.shields.io/badge/Docs-Theory-6e7681?style=flat-square)](THEORY.md)
+[![Code Map](https://img.shields.io/badge/Docs-Code_Map-6e7681?style=flat-square)](CODE_MAP.md)
+[![How to Run](https://img.shields.io/badge/Docs-How_to_Run-6e7681?style=flat-square)](HOW_TO_RUN.md)
+
+</div>
+
+---
+
+## Project context
+
+This document explains the components, how data flows through them, and where each piece lives. For the mathematics, see [THEORY.md](THEORY.md). For commands, see [HOW_TO_RUN.md](HOW_TO_RUN.md).
+
+### File structure (core modules)
+
+```text
+ldm/
+??? models/
+?   ??? autoencoder.py              # AutoencoderKL, VQModel (stage 1)
+?   ??? diffusion/
+?       ??? ddpm.py                 # DDPM + LatentDiffusion (stage 2)
+?       ??? ddim.py                 # DDIM sampler
+?       ??? plms.py                 # PLMS sampler
+??? modules/
+?   ??? attention.py                # CrossAttention, SpatialTransformer
+?   ??? diffusionmodules/
+?   ?   ??? openaimodel.py          # U-Net backbone
+?   ?   ??? model.py                # Encoder/Decoder blocks
+?   ??? encoders/modules.py         # Conditioning encoders (text/class/...)
+?   ??? losses/contperceptual.py    # AE training losses
+??? data/                           # Dataset loaders
+```
+
+### How it works (step by step)
+
+1. **Stage 1 (Autoencoder):** encode image `x` ? latent `z`, decode back to `x?`; train with reconstruction + perceptual + GAN (+ KL/VQ) loss.
+2. **Freeze stage 1:** the encoder/decoder become fixed perceptual compressors.
+3. **Stage 2 (LDM):** sample `t`, noise `z` to `z_t`, encode condition `y` to `c`, predict noise with U-Net, optimize MSE.
+4. **Inference:** sample `z_T ~ N(0,I)`, denoise with DDIM/PLMS under condition `c`, decode with `D(z_0 / scale_factor)`.
 
 ---
 

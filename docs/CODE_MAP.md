@@ -1,7 +1,67 @@
-# Code Map
+<div align="center">
 
-A file-by-file and function-by-function walkthrough. Line numbers refer to the current source and
-may shift slightly after edits.
+# ??? Code Map
+
+*A file-by-file and function-by-function walkthrough of the codebase.*
+
+[![Back to README](https://img.shields.io/badge/?_Back-README-1f6feb?style=flat-square)](../README.md)
+[![Theory](https://img.shields.io/badge/Docs-Theory-6e7681?style=flat-square)](THEORY.md)
+[![Architecture](https://img.shields.io/badge/Docs-Architecture-6e7681?style=flat-square)](ARCHITECTURE.md)
+[![How to Run](https://img.shields.io/badge/Docs-How_to_Run-6e7681?style=flat-square)](HOW_TO_RUN.md)
+
+</div>
+
+---
+
+## Project context
+
+This is a practical map of where things live in the source. Line numbers can shift after edits.
+
+### File structure (full)
+
+```text
+latent-diffusion/
+??? main.py                        # training/testing driver (PyTorch Lightning)
+??? setup.py                       # package install
+??? environment.yaml               # pinned conda env
+??? notebook_helpers.py            # notebook utilities
+??? configs/
+?   ??? autoencoder/               # stage-1 configs (KL/VQ, f=4/8/16/32)
+?   ??? latent-diffusion/          # stage-2 configs (txt2img, LSUN, FFHQ, inpaint, ...)
+?   ??? retrieval-augmented-diffusion/
+??? ldm/
+?   ??? models/
+?   ?   ??? autoencoder.py         # AutoencoderKL, VQModel
+?   ?   ??? diffusion/
+?   ?       ??? ddpm.py            # DDPM, LatentDiffusion (core)
+?   ?       ??? ddim.py            # DDIM sampler
+?   ?       ??? plms.py            # PLMS sampler
+?   ?       ??? classifier.py      # classifier guidance helper
+?   ??? modules/
+?   ?   ??? attention.py           # CrossAttention, SpatialTransformer
+?   ?   ??? diffusionmodules/      # U-Net + encoder/decoder blocks
+?   ?   ??? encoders/modules.py    # condition encoders (BERT/CLIP/class/...)
+?   ?   ??? losses/                # LPIPS + GAN + KL/VQ losses
+?   ?   ??? distributions/         # DiagonalGaussianDistribution
+?   ?   ??? ema.py                 # EMA weights
+?   ?   ??? x_transformer.py       # transformer building blocks
+?   ??? data/                      # dataset loaders (LSUN, ImageNet, faces, ...)
+?   ??? util.py                    # instantiate_from_config, checkpoints
+??? scripts/                       # inference + download scripts
+??? docs/                          # documentation
+??? Paper/                         # paper + explainer
+??? assets/                        # demo images/animation
+```
+
+### Step-by-step: how the code works (one training/sampling pass)
+
+1. **Config loads** (`main.py` / scripts): YAML is parsed and objects are built via `instantiate_from_config`.
+2. **Stage 1 encode** (`AutoencoderKL.encode` / `VQModel.encode`): image ? latent `z`.
+3. **Noise** (`ddpm.q_sample`): pick timestep `t`, mix `z` with noise `?` to get `z_t`.
+4. **Condition** (`get_learned_conditioning`): encode prompt/class/layout into `c`.
+5. **Predict noise** (`UNetModel` via `LatentDiffusion.apply_model`): output `??`.
+6. **Loss/backprop** (`p_losses`): MSE between `?` and `??` (plus AE losses in stage 1).
+7. **Sample** (`DDIMSampler`/`PLMSSampler`): denoise `z_T ? z_0`, then decode `D(z_0 / scale_factor)`.
 
 ---
 

@@ -1,11 +1,55 @@
-# How to Run This Project
+<div align="center">
 
-This guide covers environment setup, downloading weights, inference, and training for the
-`latent-diffusion` codebase. It also documents Windows/WSL caveats and common errors.
+# ?? How to Run This Project
 
-> The original code targets **Linux + NVIDIA GPU**, with pinned old versions
-> (`Python 3.8.5`, `PyTorch 1.7.0`, `CUDA 11.0`, `PyTorch-Lightning 1.4.2`).
-> Use **WSL2** (recommended) or a Linux machine. Native Windows will hit several incompatibilities.
+*Environment setup, weights, inference, training, and troubleshooting.*
+
+[![Back to README](https://img.shields.io/badge/?_Back-README-1f6feb?style=flat-square)](../README.md)
+[![Theory](https://img.shields.io/badge/Docs-Theory-6e7681?style=flat-square)](THEORY.md)
+[![Architecture](https://img.shields.io/badge/Docs-Architecture-6e7681?style=flat-square)](ARCHITECTURE.md)
+[![Code Map](https://img.shields.io/badge/Docs-Code_Map-6e7681?style=flat-square)](CODE_MAP.md)
+
+</div>
+
+---
+
+## Project context
+
+This guide covers environment setup, downloading weights, inference, and training for the `latent-diffusion` codebase.
+
+> The original code targets **Linux + NVIDIA GPU**, with pinned old versions (`Python 3.8.5`, `PyTorch 1.7.0`, `CUDA 11.0`, `PyTorch-Lightning 1.4.2`). Use **WSL2** (recommended) or a Linux machine.
+
+### File structure (what you run)
+
+```text
+latent-diffusion/
+??? main.py                       # training / testing entry point
+??? environment.yaml              # pinned conda environment
+??? configs/                      # model configs (autoencoder + latent-diffusion)
+??? scripts/
+?   ??? download_models.sh        # download pretrained LDM checkpoints
+?   ??? download_first_stages.sh  # download pretrained autoencoders
+?   ??? txt2img.py                # text-to-image sampling
+?   ??? inpaint.py                # inpainting
+?   ??? sample_diffusion.py       # unconditional/class-conditional sampling
+?   ??? knn2img.py                # retrieval-augmented generation
+??? models/ldm/                   # downloaded checkpoints go here
+??? data/                         # example inputs / datasets
+```
+
+### Step-by-step: how to run (quick path)
+
+1. **Clone** the repo and enter it.
+2. **Create the environment**: `conda env create -f environment.yaml && conda activate ldm`.
+3. **Download weights**: `bash scripts/download_models.sh` (and first-stage models if needed).
+4. **Run inference**: e.g. `python scripts/txt2img.py --prompt "..." --ddim_steps 50 --scale 5.0`.
+5. **(Optional) Train**: run stage-1 autoencoder, then stage-2 LDM with `main.py -t --base <config>.yaml`.
+6. **Check outputs**: samples/logs are written under `outputs/` or `logs/`.
+
+### How it works when you run it
+
+- **Inference** loads a config + checkpoint, encodes the condition (e.g. text prompt), samples a latent with DDIM/PLMS, then decodes it to an image.
+- **Training** uses PyTorch Lightning (`main.py`) to optimize the autoencoder (stage 1) or the latent denoiser (stage 2).
 
 ---
 

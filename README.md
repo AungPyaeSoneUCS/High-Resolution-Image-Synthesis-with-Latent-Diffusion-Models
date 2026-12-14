@@ -188,6 +188,16 @@ latent-diffusion/
 
 ---
 
+## 🛠️ Step-by-Step Changes (This Repository)
+
+1. **Added the LDM codebase** — imported the Latent Diffusion Models source (`ldm/`, `configs/`, `scripts/`) and project files.
+2. **Wrote theory & architecture docs** — added `docs/THEORY.md`, `docs/ARCHITECTURE.md`, `docs/CODE_MAP.md`, and `docs/HOW_TO_RUN.md` explaining how the model works and how to run it.
+3. **Added paper materials** — included the paper PDF and a full paper-style explainer in `Paper/README.md` with modern context (2022 → 2026).
+4. **Modernized the README** — redesigned the root README with a modern layout, demo animation, and a demo photo gallery.
+5. **Polished documentation** — refreshed all Markdown docs with consistent navigation, file-structure overviews, and step-by-step "how it works" sections.
+
+---
+
 ## 📚 Documentation
 
 | Document | Description |
